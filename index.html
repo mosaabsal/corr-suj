@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corr Suj</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef2f7;
+  margin: 0;
+  padding: 15px;
+}
+header {
+  background: #173b70;
+  color: white;
+  padding: 25px;
+  text-align: center;
+  border-radius: 18px;
+}
+section {
+  background: white;
+  padding: 18px;
+  margin-top: 15px;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px #0001;
+}
+input, textarea, button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin-top: 8px;
+  border-radius: 9px;
+  font-size: 16px;
+}
+input, textarea {
+  border: 1px solid #bbb;
+}
+textarea {
+  min-height: 110px;
+}
+button {
+  background: #1769aa;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+#result {
+  color: #087c42;
+  font-size: 30px;
+  text-align: center;
+  font-weight: bold;
+}
+#preview {
+  width: 100%;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📚 Corr Suj</h1>
+<p>المصحح الذكي لأوراق التلاميذ</p>
+</header>
+
+<section>
+<h3>👨‍🎓 معلومات التلميذ</h3>
+<input id="student" placeholder="اسم التلميذ">
+<input id="subject" placeholder="المادة">
+</section>
+
+<section>
+<h3>📷 صورة ورقة الاختبار</h3>
+<input type="file" accept="image/*" id="photo">
+<img id="preview" hidden>
+</section>
+
+<section>
+<h3>📝 الإجابة النموذجية</h3>
+<textarea id="model" placeholder="اكتب الإجابة الصحيحة هنا"></textarea>
+</section>
+
+<section>
+<h3>✍️ إجابة التلميذ</h3>
+<textarea id="answer" placeholder="اكتب إجابة التلميذ هنا"></textarea>
+</section>
+
+<section>
+<button onclick="correct()">تصحيح الورقة</button>
+<p id="result"></p>
+<p id="feedback"></p>
+</section>
+
+<script>
+document.getElementById("photo").onchange = function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const img = document.getElementById("preview");
+  img.src = URL.createObjectURL(file);
+  img.hidden = false;
+};
+
+function normalize(text) {
+  return text
+    .toLowerCase()
+    .replace(/[\u064B-\u065F]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/[^\u0600-\u06FFa-z0-9\s]/g, " ")
+    .trim();
+}
+
+function correct() {
+  const model = normalize(
+    document.getElementById("model").value
+  );
+
+  const answer = normalize(
+    document.getElementById("answer").value
+  );
+
+  if (!model || !answer) {
+    alert("أدخل الإجابتين أولا");
+    return;
+  }
+
+  const words = [...new Set(model.split(/\s+/))];
+  const studentWords = new Set(answer.split(/\s+/));
+
+  const matches = words.filter(
+    word => studentWords.has(word)
+  );
+
+  const score = Math.round(
+    matches.length / words.length * 20
+  );
+
+  document.getElementById("result").textContent =
+    score + " / 20";
+
+  document.getElementById("feedback").textContent =
+    "نسبة تطابق الكلمات: " +
+    Math.round(matches.length / words.length * 100) +
+    "%";
+}
+</script>
+
+</body>
+</html>
