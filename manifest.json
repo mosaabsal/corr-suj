@@ -1,0 +1,21 @@
+
+{
+  "name": "المصحح الذكي لأوراق التلاميذ",
+  "short_name": "المصحح الذكي",
+  "description": "تطبيق ذكي لتصحيح أوراق التلاميذ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#1565c0",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
