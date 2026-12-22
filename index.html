@@ -1,6 +1,25 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#1565c0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(function () {
+        console.log("تم تشغيل التطبيق دون اتصال");
+      })
+      .catch(function (error) {
+        console.log("خطأ:", error);
+      });
+  });
+}
+</script>
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
